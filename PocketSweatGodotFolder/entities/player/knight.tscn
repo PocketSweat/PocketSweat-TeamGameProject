@@ -1,3 +1,9 @@
 [gd_scene format=3 uid="uid://crvr62flao6id"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4ebn"]
+size = Vector2(23.5, 42.5)
+
 [node name="Knight" type="CharacterBody2D" unique_id=2018377710]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1900051699]
+shape = SubResource("RectangleShape2D_h4ebn")
