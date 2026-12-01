@@ -213,6 +213,6 @@ position = Vector2(0, 4.5)
 shape = SubResource("RectangleShape2D_xprb1")
 
 [node name="player_camera" type="Camera2D" parent="." unique_id=1205977287]
-zoom = Vector2(5, 5)
+zoom = Vector2(4, 4)
 process_callback = 0
 position_smoothing_enabled = true

@@ -1,6 +1,8 @@
 extends Node
 
 # Allows player information to be stored and carried between scenes (eg: current health and max health)
+var max_hp : int
+var curr_hp : int
 
 
 
@@ -11,4 +13,13 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	print("HP: ", curr_hp, "/", max_hp) # <--- DEBUG
+	
+
+#  Setter for player health	
+func setMaxHP(new_max_hp: int) -> void:
+	max_hp = new_max_hp
+	
+# Setter for current hp
+func setCurrHP(new_curr_hp: int) -> void:
+	curr_hp = new_curr_hp 
