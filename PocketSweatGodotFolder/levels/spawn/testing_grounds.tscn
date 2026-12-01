@@ -23,7 +23,9 @@ func _process(delta: float) -> void:
 [node name="TestingGrounds" type="Node2D" unique_id=1824563772]
 
 [node name="Knight" parent="." unique_id=2018377710 instance=ExtResource("1_g3k3c")]
-position = Vector2(-30, -14)
+position = Vector2(442, 239)
 
 [node name="world_controller" type="Node" parent="." unique_id=477020907]
 script = SubResource("GDScript_h4ebn")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=126664389]
