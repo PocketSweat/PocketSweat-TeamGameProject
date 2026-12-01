@@ -206,7 +206,7 @@ debug_color = Color(0.99607843, 0, 0.21960784, 0.6313726)
 [node name="test_anim_sprite" type="AnimatedSprite2D" parent="." unique_id=822058927]
 sprite_frames = SubResource("SpriteFrames_h4ebn")
 animation = &"walk_R"
-frame_progress = 0.15421508
+frame_progress = 0.597837
 
 [node name="colision_box" type="CollisionShape2D" parent="." unique_id=991717094]
 position = Vector2(0, 4.5)

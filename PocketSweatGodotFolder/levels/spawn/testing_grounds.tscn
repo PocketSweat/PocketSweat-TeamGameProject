@@ -30,3 +30,4 @@ script = SubResource("GDScript_h4ebn")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=126664389]
 enabled = false
+zoom = Vector2(2, 2)
