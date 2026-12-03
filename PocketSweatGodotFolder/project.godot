@@ -13,7 +13,8 @@ config_version=5
 config/name="PocketSweat-GodotFolder"
 run/main_scene="uid://dice6ldto0dgt"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://6f2rvlbfc8ni"
+config/windows_native_icon="res://Icon.ico"
 
 [autoload]
 
