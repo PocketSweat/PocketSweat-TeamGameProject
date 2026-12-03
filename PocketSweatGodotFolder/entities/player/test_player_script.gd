@@ -19,14 +19,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var directionX := Input.get_axis("ui_left", "ui_right")
-	var directionY := Input.get_axis("ui_up", "ui_down")
+	var directionX := Input.get_axis("move_left", "move_right")
+	var directionY := Input.get_axis("move_up", "move_down")
 	if directionX or directionY:
 		velocity.x = directionX * SPEED
 		velocity.y = directionY * SPEED
@@ -40,13 +36,13 @@ func _physics_process(delta: float) -> void:
 	update_sprite()
 	
 func update_sprite() -> void:
-	if (Input.is_action_pressed("ui_up")):
+	if (Input.is_action_pressed("move_up")):
 		sprite_dir = "walk_U"
-	elif (Input.is_action_pressed("ui_down")):
+	elif (Input.is_action_pressed("move_down")):
 		sprite_dir = "walk_D"
-	elif (Input.is_action_pressed("ui_left")):
+	elif (Input.is_action_pressed("move_left")):
 		sprite_dir = "walk_L"
-	elif (Input.is_action_pressed("ui_right")):
+	elif (Input.is_action_pressed("move_right")):
 		sprite_dir = "walk_R"
 	else:
 		match sprite_dir:

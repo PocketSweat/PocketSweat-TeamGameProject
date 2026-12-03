@@ -13,8 +13,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	print("HP: ", curr_hp, "/", max_hp) # <--- DEBUG
+	#print("HP: ", curr_hp, "/", max_hp) # <--- DEBUG
 	
+	pass
 
 #  Setter for player health	
 func setMaxHP(new_max_hp: int) -> void:
