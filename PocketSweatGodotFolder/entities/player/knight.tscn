@@ -196,7 +196,7 @@ size = Vector2(16, 23)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onin6"]
 custom_solver_bias = 1.0
-size = Vector2(40, 40)
+size = Vector2(51, 44)
 
 [node name="Knight" type="CharacterBody2D" unique_id=2018377710]
 script = ExtResource("1_jkgdh")
@@ -223,10 +223,11 @@ zoom = Vector2(4, 4)
 process_callback = 0
 position_smoothing_enabled = true
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1480813361]
+[node name="AttackArea" type="Area2D" parent="." unique_id=1480813361]
 script = ExtResource("3_b5h2w")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=996932009]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=996932009]
+position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_onin6")
 disabled = true
 script = ExtResource("4_ngcf7")

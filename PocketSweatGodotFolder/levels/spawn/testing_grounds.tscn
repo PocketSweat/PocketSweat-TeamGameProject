@@ -1,10 +1,7 @@
 [gd_scene format=3 uid="uid://dice6ldto0dgt"]
 
 [ext_resource type="PackedScene" uid="uid://crvr62flao6id" path="res://entities/player/knight.tscn" id="1_g3k3c"]
-[ext_resource type="Script" uid="uid://ig5sh7jl6rxr" path="res://levels/spawn/area_2d.gd" id="2_mhnqc"]
-[ext_resource type="Texture2D" uid="uid://ck7dqopbqjed" path="res://spider.png" id="2_wi5xb"]
-[ext_resource type="Script" uid="uid://cbauml8ly60mi" path="res://levels/spawn/spider.gd" id="3_ioymn"]
-[ext_resource type="Texture2D" uid="uid://coyrd0xwqd8bn" path="res://HeartFull.png" id="3_ka6p4"]
+[ext_resource type="PackedScene" uid="uid://dtoxchnwdy1fa" path="res://entities/enemies/enemy.tscn" id="3_ioymn"]
 
 [sub_resource type="GDScript" id="GDScript_h4ebn"]
 resource_name = "wc_script"
@@ -24,45 +21,6 @@ func _process(delta: float) -> void:
 	pass
 "
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rhcpw"]
-size = Vector2(34.8515, 34.54544)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ka6p4"]
-atlas = ExtResource("2_wi5xb")
-region = Rect2(40, 40, 40, 40)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ioymn"]
-atlas = ExtResource("2_wi5xb")
-region = Rect2(80, 40, 40, 40)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_mhnqc"]
-atlas = ExtResource("2_wi5xb")
-region = Rect2(40, 80, 40, 40)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dcky6"]
-atlas = ExtResource("2_wi5xb")
-region = Rect2(80, 80, 40, 40)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_rhcpw"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ka6p4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ioymn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mhnqc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dcky6")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
 [node name="TestingGrounds" type="Node2D" unique_id=1824563772]
 
 [node name="Knight" parent="." unique_id=2018377710 instance=ExtResource("1_g3k3c")]
@@ -75,43 +33,5 @@ script = SubResource("GDScript_h4ebn")
 enabled = false
 zoom = Vector2(2, 2)
 
-[node name="Area2D" type="Area2D" parent="." unique_id=13471428]
-position = Vector2(551, 209)
-scale = Vector2(0.63125, 0.55)
-script = ExtResource("2_mhnqc")
-
-[node name="Spider" type="Sprite2D" parent="Area2D" unique_id=2076841834]
-position = Vector2(0.79211426, 1.8181763)
-texture = ExtResource("2_wi5xb")
-script = ExtResource("3_ioymn")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=96659923]
-position = Vector2(-1.5841675, -0.90911865)
-shape = SubResource("RectangleShape2D_rhcpw")
-
-[node name="Panel" type="Panel" parent="." unique_id=1329545408]
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -135.0
-offset_top = -23.0
-offset_bottom = 23.0
-grow_horizontal = 0
-grow_vertical = 2
-
-[node name="HeartFull" type="Sprite2D" parent="Panel" unique_id=1569655798]
-position = Vector2(254, 46)
-scale = Vector2(5.75, 5.75)
-texture = ExtResource("3_ka6p4")
-
-[node name="HeartFull2" type="Sprite2D" parent="Panel" unique_id=1192045981]
-position = Vector2(315, 44)
-scale = Vector2(5.75, 5.75)
-texture = ExtResource("3_ka6p4")
-
-[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=490975374]
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RigidBody2D" unique_id=858389788]
-sprite_frames = SubResource("SpriteFrames_rhcpw")
+[node name="Enemy" parent="." unique_id=1137070160 instance=ExtResource("3_ioymn")]
+position = Vector2(570, 204)

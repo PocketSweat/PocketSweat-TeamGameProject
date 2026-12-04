@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 #NODES
 @onready var test_anim_sprite: AnimatedSprite2D = $test_anim_sprite
-@onready var attack_shape: CollisionShape2D = $Area2D/CollisionShape2D
+@onready var attack_shape: CollisionShape2D = $AttackArea/CollisionShape2D
 
 
 
@@ -26,6 +26,8 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+	
+	#handle attack
 	if (Input.is_key_pressed(KEY_Z)):
 		_attack()
 	# Get the input direction and handle the movement/deceleration.
@@ -44,6 +46,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	update_sprite()
 		
+		
+#attack function
 func _attack():
 	print("goeshere")
 
