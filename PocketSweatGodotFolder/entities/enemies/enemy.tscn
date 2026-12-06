@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bhvrae0wartrq" path="res://entities/enemies/hitbox.gd" id="1_5lf1o"]
 [ext_resource type="Texture2D" uid="uid://ck7dqopbqjed" path="res://spider.png" id="1_wqcwe"]
-[ext_resource type="Script" uid="uid://cbauml8ly60mi" path="res://levels/spawn/spider.gd" id="2_5lf1o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rhcpw"]
 size = Vector2(34, 34)
@@ -19,4 +18,3 @@ shape = SubResource("RectangleShape2D_rhcpw")
 [node name="Spider" type="Sprite2D" parent="Hitbox" unique_id=1369323556]
 position = Vector2(0.79211426, 1.8181763)
 texture = ExtResource("1_wqcwe")
-script = ExtResource("2_5lf1o")
