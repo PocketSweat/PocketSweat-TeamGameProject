@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 #NODES
 @onready var test_anim_sprite: AnimatedSprite2D = $test_anim_sprite
+@onready var attack_shape: CollisionShape2D = $AttackArea/CollisionShape2D
 
 
 
@@ -13,8 +14,11 @@ const JUMP_VELOCITY = -400.0
 var sprite_dir : String
 
 
+
 func _ready() -> void:
 	sprite_dir = "idle_R"
+	GlobalPlayerScript.setMaxHP(100)
+	GlobalPlayerScript.setCurrHP(100)
 	update_sprite()
 
 
@@ -34,6 +38,23 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	update_sprite()
+		
+		
+#attack function
+func _attack():
+	print("goeshere")
+
+	attack_shape.disabled=false
+	await get_tree().create_timer(0.16).timeout
+	attack_shape.disabled=true
+	
+	
+
+	
+	
+func _takeDamage(amount: int):
+	GlobalPlayerScript.setCurrHP(GlobalPlayerScript.curr_hp-amount)
+
 	
 func update_sprite() -> void:
 	if (Input.is_action_pressed("move_up")):

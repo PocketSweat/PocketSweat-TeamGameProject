@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dice6ldto0dgt"]
 
 [ext_resource type="PackedScene" uid="uid://crvr62flao6id" path="res://entities/player/knight.tscn" id="1_g3k3c"]
+[ext_resource type="PackedScene" uid="uid://dtoxchnwdy1fa" path="res://entities/enemies/enemy.tscn" id="3_ioymn"]
 
 [sub_resource type="GDScript" id="GDScript_h4ebn"]
 resource_name = "wc_script"
@@ -23,7 +24,7 @@ func _process(delta: float) -> void:
 [node name="TestingGrounds" type="Node2D" unique_id=1824563772]
 
 [node name="Knight" parent="." unique_id=2018377710 instance=ExtResource("1_g3k3c")]
-position = Vector2(442, 239)
+position = Vector2(473, 246)
 
 [node name="world_controller" type="Node" parent="." unique_id=477020907]
 script = SubResource("GDScript_h4ebn")
@@ -31,3 +32,6 @@ script = SubResource("GDScript_h4ebn")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=126664389]
 enabled = false
 zoom = Vector2(2, 2)
+
+[node name="Enemy" parent="." unique_id=1137070160 instance=ExtResource("3_ioymn")]
+position = Vector2(570, 204)

@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cj1vaxihypui" path="res://entities/player/test_player_script.gd" id="1_jkgdh"]
 [ext_resource type="Texture2D" uid="uid://c7rk8uc4f7lwl" path="res://entities/player/test_player_sprite.png" id="2_edej7"]
+[ext_resource type="Script" uid="uid://jxr6okpxtc4i" path="res://entities/player/area_2d.gd" id="3_b5h2w"]
+[ext_resource type="Script" uid="uid://bvhomaik5qxwo" path="res://entities/player/collision_shape_2d.gd" id="4_ngcf7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lmbtj"]
 size = Vector2(8, 8)
@@ -192,6 +194,10 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xprb1"]
 size = Vector2(16, 23)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onin6"]
+custom_solver_bias = 1.0
+size = Vector2(51, 44)
+
 [node name="Knight" type="CharacterBody2D" unique_id=2018377710]
 script = ExtResource("1_jkgdh")
 
@@ -216,3 +222,12 @@ shape = SubResource("RectangleShape2D_xprb1")
 zoom = Vector2(4, 4)
 process_callback = 0
 position_smoothing_enabled = true
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=1480813361]
+script = ExtResource("3_b5h2w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=996932009]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_onin6")
+disabled = true
+script = ExtResource("4_ngcf7")
