@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dtoxchnwdy1fa"]
+
+[ext_resource type="Script" uid="uid://bhvrae0wartrq" path="res://entities/enemies/hitbox.gd" id="1_5lf1o"]
+[ext_resource type="Texture2D" uid="uid://ck7dqopbqjed" path="res://spider.png" id="1_wqcwe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rhcpw"]
+size = Vector2(34, 34)
+
+[node name="Enemy" type="Node2D" unique_id=1137070160]
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1901259570]
+script = ExtResource("1_5lf1o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=276328016]
+position = Vector2(-2, -1)
+shape = SubResource("RectangleShape2D_rhcpw")
+
+[node name="Spider" type="Sprite2D" parent="Hitbox" unique_id=1369323556]
+position = Vector2(0.79211426, 1.8181763)
+texture = ExtResource("1_wqcwe")
