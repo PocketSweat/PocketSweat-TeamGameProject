@@ -64,9 +64,11 @@ func _attack():
 	
 
 	
-	
+# PLAYER DOES NOT DIE RIGHT NOW. JUST STOPS TAKING DAMAGE.
+# FIX WHEN WE HAVE A DEATH METHOD/ANIMATION
 func _takeDamage(amount: int):
-	GlobalPlayerScript.setCurrHP(GlobalPlayerScript.curr_hp-amount)
+	if GlobalPlayerScript.curr_hp > 0:
+		GlobalPlayerScript.setCurrHP(GlobalPlayerScript.curr_hp-amount)
 
 
 func apply_knockback(enemy_position: Vector2):
