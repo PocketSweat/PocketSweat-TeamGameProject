@@ -3,6 +3,7 @@ extends CharacterBody2D
 #NODES
 @onready var test_anim_sprite: AnimatedSprite2D = $test_anim_sprite
 @onready var attack_shape: CollisionShape2D = $AttackArea/CollisionShape2D
+@onready var healthLabel: Label = $"../CanvasLayer/Control/VBoxContainer/hud/heartAmount"
 
 
 
@@ -61,6 +62,9 @@ func _attack():
 	
 func _takeDamage(amount: int):
 	GlobalPlayerScript.setCurrHP(GlobalPlayerScript.curr_hp-amount)
+	#updates health
+	healthLabel.text=": "+str(GlobalPlayerScript.curr_hp)
+	
 
 	
 func update_sprite() -> void:

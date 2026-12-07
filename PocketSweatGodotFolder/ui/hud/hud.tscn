@@ -1,9 +1,30 @@
 [gd_scene format=3 uid="uid://due6dk8obloub"]
 
+[ext_resource type="Texture2D" uid="uid://coyrd0xwqd8bn" path="res://HeartFull.png" id="1_xmswo"]
+
 [node name="hud" type="Control" unique_id=571062335]
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="heartAmount" type="Label" parent="." unique_id=373342445]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.017
+anchor_bottom = 0.023000002
+offset_left = 66.0
+offset_top = 2.0
+offset_right = 118.416
+offset_bottom = 80.096
+theme_override_font_sizes/font_size = 32
+text = ": 100
+"
+
+[node name="heartSprite" type="Sprite2D" parent="." unique_id=1237729893]
+position = Vector2(41, 49.000004)
+scale = Vector2(5.6757813, 5.660156)
+texture = ExtResource("1_xmswo")
