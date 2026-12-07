@@ -33,6 +33,7 @@ DASH_COOLDOWN = 0.255
 script = SubResource("GDScript_h4ebn")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=126664389]
+position = Vector2(481, 267)
 zoom = Vector2(2, 2)
 
 [node name="Enemy" parent="." unique_id=1137070160 instance=ExtResource("3_ioymn")]

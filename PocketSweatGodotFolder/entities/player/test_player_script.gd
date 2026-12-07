@@ -2,10 +2,16 @@ extends CharacterBody2D
 
 #EXPORT VARIABLES
 
+# movement
 @export var SPEED: float = 300.0
 @export var DASH_SPEED: float = 10.0
 @export var DASH_LENGTH: float = 10.0
 @export var DASH_COOLDOWN: float = 10.0
+
+# stats
+@export var MAX_HP:int = 100
+
+
 
 # DASH
 var speed_multiplier: float
@@ -31,8 +37,8 @@ func _ready() -> void:
 	update_sprite()
 	
 	# temp, initilise player stats
-	GlobalPlayerScript.setMaxHP(100)
-	GlobalPlayerScript.setCurrHP(100)
+	GlobalPlayerScript.setMaxHP(MAX_HP)
+	GlobalPlayerScript.setCurrHP(MAX_HP)
 
 
 
