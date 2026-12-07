@@ -1,14 +1,20 @@
 extends CharacterBody2D
 
+#EXPORT VARIABLES
+
+@export var SPEED: float = 300.0
+@export var DASH_SPEED: float = 10.0
+@export var DASH_LENGTH: float = 10.0
+@export var DASH_COOLDOWN: float = 10.0
+
+# DASH
+var speed_multiplier: float
+var dash_lock: bool
+
 #NODES
 @onready var test_anim_sprite: AnimatedSprite2D = $test_anim_sprite
 @onready var attack_shape: CollisionShape2D = $AttackArea/CollisionShape2D
 
-
-
-#CONSTS
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
 
 #STRINGS
 var sprite_dir : String
@@ -16,10 +22,18 @@ var sprite_dir : String
 
 
 func _ready() -> void:
+	# Dash setup
+	speed_multiplier = 1.0
+	dash_lock = false
+	
+	# initilize sprite
 	sprite_dir = "idle_R"
+	update_sprite()
+	
+	# temp, initilise player stats
 	GlobalPlayerScript.setMaxHP(100)
 	GlobalPlayerScript.setCurrHP(100)
-	update_sprite()
+
 
 
 func _physics_process(delta: float) -> void:
@@ -27,9 +41,14 @@ func _physics_process(delta: float) -> void:
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var directionX := Input.get_axis("move_left", "move_right")
 	var directionY := Input.get_axis("move_up", "move_down")
+	
+	if Input.is_action_just_pressed("dash") and !dash_lock:
+		dash()
+	
+	
 	if directionX or directionY:
-		velocity.x = directionX * SPEED
-		velocity.y = directionY * SPEED
+		velocity.x = (directionX * SPEED) * speed_multiplier
+		velocity.y = (directionY * SPEED) * speed_multiplier
 			
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -81,3 +100,12 @@ func update_sprite() -> void:
 		"idle_R": test_anim_sprite.play("idle_R")
 		"idle_U": test_anim_sprite.play("idle_U")
 		"idle_D": test_anim_sprite.play("idle_D")
+
+func dash() -> void:
+	dash_lock = true
+	speed_multiplier = DASH_SPEED
+	await get_tree().create_timer(DASH_LENGTH).timeout
+	speed_multiplier = 1.0
+	await get_tree().create_timer(DASH_COOLDOWN).timeout
+	dash_lock = false
+	
