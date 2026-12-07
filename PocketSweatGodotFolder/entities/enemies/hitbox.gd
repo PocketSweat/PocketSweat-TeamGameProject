@@ -8,6 +8,8 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D):
 	if body.has_method("_takeDamage"):
 		body._takeDamage(10)
+	if body.has_method("apply_knockback"):
+		body.apply_knockback(global_position)
 		
 # removes the enemy when it is hit
 func _remove():
