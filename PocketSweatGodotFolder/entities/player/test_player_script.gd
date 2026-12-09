@@ -1,5 +1,22 @@
 extends CharacterBody2D
 
+#EXPORT VARIABLES
+
+# movement
+@export var SPEED: float = 300.0
+@export var DASH_SPEED: float = 10.0
+@export var DASH_LENGTH: float = 10.0
+@export var DASH_COOLDOWN: float = 10.0
+
+# stats
+@export var MAX_HP:int = 100
+
+
+
+# DASH
+var speed_multiplier: float
+var dash_lock: bool
+
 #NODES
 @onready var test_anim_sprite: AnimatedSprite2D = $test_anim_sprite
 @onready var attack_shape: CollisionShape2D = $AttackArea/CollisionShape2D
@@ -21,29 +38,37 @@ var knockback_velocity: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
+	# Dash setup
+	speed_multiplier = 1.0
+	dash_lock = false
+	
+	# initilize sprite
 	sprite_dir = "idle_R"
 	GlobalPlayerScript.setMaxHP(100)
 	GlobalPlayerScript.setCurrHP(100)
 	
 	numHearts=GlobalPlayerScript.curr_hp/20
 	update_sprite()
+	
+	# temp, initilise player stats
+	GlobalPlayerScript.setMaxHP(MAX_HP)
+	GlobalPlayerScript.setCurrHP(MAX_HP)
+
 
 
 func _physics_process(delta: float) -> void:
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-	
-	#handle attack
-	if (Input.is_key_pressed(KEY_Z)):
-		_attack()
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var directionX := Input.get_axis("ui_left", "ui_right")
-	var directionY := Input.get_axis("ui_up", "ui_down")
+	var directionX := Input.get_axis("move_left", "move_right")
+	var directionY := Input.get_axis("move_up", "move_down")
+	
+	if Input.is_action_just_pressed("dash") and !dash_lock:
+		dash()
+	
+	
 	if directionX or directionY:
-		velocity.x = directionX * SPEED
-		velocity.y = directionY * SPEED
+		velocity.x = (directionX * SPEED) * speed_multiplier
+		velocity.y = (directionY * SPEED) * speed_multiplier
 			
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -87,13 +112,13 @@ func apply_knockback(enemy_position: Vector2):
 	knockback_velocity = direction * 400
 	
 func update_sprite() -> void:
-	if (Input.is_action_pressed("ui_up")):
+	if (Input.is_action_pressed("move_up")):
 		sprite_dir = "walk_U"
-	elif (Input.is_action_pressed("ui_down")):
+	elif (Input.is_action_pressed("move_down")):
 		sprite_dir = "walk_D"
-	elif (Input.is_action_pressed("ui_left")):
+	elif (Input.is_action_pressed("move_left")):
 		sprite_dir = "walk_L"
-	elif (Input.is_action_pressed("ui_right")):
+	elif (Input.is_action_pressed("move_right")):
 		sprite_dir = "walk_R"
 	else:
 		match sprite_dir:
@@ -111,3 +136,12 @@ func update_sprite() -> void:
 		"idle_R": test_anim_sprite.play("idle_R")
 		"idle_U": test_anim_sprite.play("idle_U")
 		"idle_D": test_anim_sprite.play("idle_D")
+
+func dash() -> void:
+	dash_lock = true
+	speed_multiplier = DASH_SPEED
+	await get_tree().create_timer(DASH_LENGTH).timeout
+	speed_multiplier = 1.0
+	await get_tree().create_timer(DASH_COOLDOWN).timeout
+	dash_lock = false
+	

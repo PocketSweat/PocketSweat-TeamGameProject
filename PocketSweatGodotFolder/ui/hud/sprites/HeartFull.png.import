@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3y71yfxwth0q"
-path="res://.godot/imported/heartEmpty.png-81a1a458de70a9f56b110e2b8d20a881.ctex"
+uid="uid://coyrd0xwqd8bn"
+path="res://.godot/imported/HeartFull.png-51019d876bf75cbfa5df982fadb090e4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://heartEmpty.png"
-dest_files=["res://.godot/imported/heartEmpty.png-81a1a458de70a9f56b110e2b8d20a881.ctex"]
+source_file="res://ui/hud/sprites/HeartFull.png"
+dest_files=["res://.godot/imported/HeartFull.png-51019d876bf75cbfa5df982fadb090e4.ctex"]
 
 [params]
 
