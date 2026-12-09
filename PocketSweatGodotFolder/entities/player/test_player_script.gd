@@ -71,13 +71,13 @@ func _attack():
 # PLAYER DOES NOT DIE RIGHT NOW. JUST STOPS TAKING DAMAGE.
 # FIX WHEN WE HAVE A DEATH METHOD/ANIMATION
 func _takeDamage(amount: int):
-   	if GlobalPlayerScript.curr_hp > 0:
+	if GlobalPlayerScript.curr_hp > 0:
 
-      	GlobalPlayerScript.setCurrHP(GlobalPlayerScript.curr_hp-amount)
-	    numHearts=GlobalPlayerScript.curr_hp/20
+		GlobalPlayerScript.setCurrHP(GlobalPlayerScript.curr_hp-amount)
+		numHearts=GlobalPlayerScript.curr_hp/20
 
-	    #updates health
-	    hud.updateHearts(numHearts)
+		#updates health
+		hud.updateHearts(numHearts)
 	
 	
 
