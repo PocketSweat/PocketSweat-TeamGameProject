@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://crvr62flao6id" path="res://entities/player/knight.tscn" id="1_g3k3c"]
 [ext_resource type="Texture2D" uid="uid://cqsi644j5fgp" path="res://levels/spawn/random tiles.png" id="2_wi5xb"]
-[ext_resource type="PackedScene" uid="uid://dtoxchnwdy1fa" path="res://entities/enemies/enemy.tscn" id="3_ioymn"]
+[ext_resource type="PackedScene" uid="uid://dtoxchnwdy1fa" path="res://entities/enemies/test enemy/enemy.tscn" id="3_ioymn"]
 
 [sub_resource type="GDScript" id="GDScript_h4ebn"]
 resource_name = "wc_script"

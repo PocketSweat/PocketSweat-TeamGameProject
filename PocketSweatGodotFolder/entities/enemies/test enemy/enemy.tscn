@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dtoxchnwdy1fa"]
 
-[ext_resource type="Script" uid="uid://bhvrae0wartrq" path="res://entities/enemies/hitbox.gd" id="1_5lf1o"]
-[ext_resource type="Texture2D" uid="uid://ck7dqopbqjed" path="res://spider.png" id="1_wqcwe"]
+[ext_resource type="Script" uid="uid://bhvrae0wartrq" path="res://entities/enemies/test enemy/hitbox.gd" id="1_5lf1o"]
+[ext_resource type="Texture2D" uid="uid://ck7dqopbqjed" path="res://entities/enemies/test enemy/sprites/spider.png" id="1_wqcwe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rhcpw"]
 size = Vector2(34, 34)
