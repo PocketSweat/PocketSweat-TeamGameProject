@@ -19,12 +19,14 @@ var speed_multiplier: float
 var dash_lock: bool
 
 # stamina
+var stamina = MAX_STAMINA
 var is_ready:bool = true;
 
 # nodes
 @onready var test_anim_sprite: AnimatedSprite2D = $test_anim_sprite
 @onready var attack_shape: CollisionShape2D = $AttackArea/CollisionShape2D
 @onready var stamina_inc_wait = $stamina_inc_wait
+@onready var stamina_bar = $"../stamina_bar"
 
 # strings
 var sprite_dir : String
@@ -45,6 +47,8 @@ func _ready() -> void:
 	# temp, initilise player stats
 	GlobalPlayerScript.setMaxHP(MAX_HP)
 	GlobalPlayerScript.setCurrHP(MAX_HP)
+	
+	stamina_bar.value = MAX_STAMINA
 
 
 
@@ -54,17 +58,20 @@ func _physics_process(delta: float) -> void:
 	var directionX := Input.get_axis("move_left", "move_right")
 	var directionY := Input.get_axis("move_up", "move_down")
 	
+	# repeatedly update stamina bar
+	stamina_bar.value = stamina
+	
 	# stamina will only begin regenerating after a given wait time
 	# wait time is determined by stamina_inc_wait
-	if MAX_STAMINA < 100 and is_ready:
-		MAX_STAMINA += 0.25
+	if stamina < 100 and is_ready:
+		stamina += 0.25
 	
-	print("stamina ", MAX_STAMINA)
+	print("stamina ", stamina)
 	
 	# only dash if enough stamina
-	if Input.is_action_just_pressed("dash") and !dash_lock and MAX_STAMINA >= 25:
+	if Input.is_action_just_pressed("dash") and !dash_lock and stamina >= 25:
 		_dash()
-		MAX_STAMINA -= 25;
+		stamina -= 25;
 		is_ready = false;
 		stamina_inc_wait.start()
 	
