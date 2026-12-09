@@ -1,7 +1,8 @@
-[gd_scene format=3 uid="uid://dice6ldto0dgt"]
+[gd_scene format=4 uid="uid://dice6ldto0dgt"]
 
 [ext_resource type="PackedScene" uid="uid://crvr62flao6id" path="res://entities/player/knight.tscn" id="1_g3k3c"]
-[ext_resource type="PackedScene" uid="uid://dtoxchnwdy1fa" path="res://entities/enemies/enemy.tscn" id="3_ioymn"]
+[ext_resource type="Texture2D" uid="uid://cqsi644j5fgp" path="res://levels/spawn/random tiles.png" id="2_wi5xb"]
+[ext_resource type="PackedScene" uid="uid://dtoxchnwdy1fa" path="res://entities/enemies/test enemy/enemy.tscn" id="3_ioymn"]
 
 [sub_resource type="GDScript" id="GDScript_h4ebn"]
 resource_name = "wc_script"
@@ -21,10 +22,49 @@ func _process(delta: float) -> void:
 	pass
 "
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ka6p4"]
+texture = ExtResource("2_wi5xb")
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.0784845, -3.8819313, 2.800887, -3.9802074, 3.1939945, 2.8991642, -3.9802074, 2.9974403)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.0784845, -3.8819313, 2.800887, -3.9802074, 3.1939945, 2.8991642, -3.9802074, 2.9974403)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.0784845, -3.8819313, 2.800887, -3.9802074, 3.1939945, 2.8991642, -3.9802074, 2.9974403)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.0784845, -3.8819313, 2.800887, -3.9802074, 3.1939945, 2.8991642, -3.9802074, 2.9974403)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.0784845, -3.8819313, 2.800887, -3.9802074, 3.1939945, 2.8991642, -3.9802074, 2.9974403)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.0784845, -3.8819313, 2.800887, -3.9802074, 3.1939945, 2.8991642, -3.9802074, 2.9974403)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.0784845, -3.8819313, 2.800887, -3.9802074, 3.1939945, 2.8991642, -3.9802074, 2.9974403)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.0784845, -3.8819313, 2.800887, -3.9802074, 3.1939945, 2.8991642, -3.9802074, 2.9974403)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.0784845, -3.8819313, 2.800887, -3.9802074, 3.1939945, 2.8991642, -3.9802074, 2.9974403)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.0784845, -3.8819313, 2.800887, -3.9802074, 3.1939945, 2.8991642, -3.9802074, 2.9974403)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.0784845, -3.8819313, 2.800887, -3.9802074, 3.1939945, 2.8991642, -3.9802074, 2.9974403)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.0784845, -3.8819313, 2.800887, -3.9802074, 3.1939945, 2.8991642, -3.9802074, 2.9974403)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_3pk1x"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_ka6p4")
+
 [node name="TestingGrounds" type="Node2D" unique_id=1824563772]
 
 [node name="Knight" parent="." unique_id=2018377710 instance=ExtResource("1_g3k3c")]
-position = Vector2(473, 246)
+position = Vector2(40, 30)
 DASH_SPEED = 3.5
 DASH_LENGTH = 0.1
 DASH_COOLDOWN = 0.255
@@ -34,6 +74,7 @@ script = SubResource("GDScript_h4ebn")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=126664389]
 position = Vector2(481, 267)
+enabled = false
 zoom = Vector2(2, 2)
 
 [node name="Enemy" parent="." unique_id=1137070160 instance=ExtResource("3_ioymn")]
@@ -46,3 +87,9 @@ offset_top = 162.0
 offset_right = 364.0
 offset_bottom = 189.0
 value = 100.0
+position = Vector2(352, 75)
+
+[node name="Layer1" type="TileMapLayer" parent="." unique_id=1279101375]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAD+////AAAAAAEAAAD+//7/AAAAAAEAAAD///7/AAAAAAEAAAD///3/AAAAAAEAAAAAAP3/AAAAAAEAAAABAP3/AAAAAAEAAAACAP3/AAAAAAEAAAADAP3/AAAAAAEAAAADAP7/AAAAAAEAAAAEAP7/AAAAAAEAAAAFAP7/AAAAAAEAAAD+/wAAAAABAAEAAAD+/wEAAAABAAEAAAD+/wIAAAABAAEAAAD//wQAAAABAAEAAAACAAUAAAABAAEAAAADAAUAAAABAAEAAAAEAAUAAAABAAEAAAAFAAUAAAABAAEAAAAFAAQAAAABAAEAAAAGAAMAAAABAAEAAAAHAAMAAAABAAAAAAAIAAMAAAABAAAAAAAJAAMAAAABAAAAAAAJAAQAAAABAAAAAAAKAAQAAAABAAAAAAAKAAUAAAABAAAAAAAJAAUAAAABAAAAAAAIAAUAAAABAAAAAAAIAAQAAAABAAAAAAAHAAQAAAABAAAAAAAHAAUAAAABAAAAAAAGAAUAAAABAAAAAAAGAAQAAAABAAAAAAAEAP3/AAABAAAAAAAFAP3/AAABAAAAAAAGAP3/AAABAAAAAAAGAP7/AAABAAAAAAAFAPz/AAABAAAAAAAEAPz/AAABAAAAAAD+/wMAAAAAAAAAAAD+/wQAAAAAAAAAAAD+/wUAAAAAAAAAAAD//wUAAAAAAAAAAAAAAAUAAAAAAAAAAAABAAUAAAAAAAAAAAD9/wUAAAAAAAAAAAD9/wQAAAAAAAAAAAD9/wMAAAAAAAAAAAD9/wIAAAAAAAAAAAD9/wEAAAAAAAAAAAD9/wAAAAAAAAAAAAD9////AAAAAAAAAAAHAP3/AAAAAAAAAAAIAP3/AAAAAAAAAAAJAP3/AAAAAAAAAAAKAP3/AAAAAAAAAAAKAPz/AAAAAAAAAAALAPz/AAAAAAAAAAAMAPz/AAAAAAAAAAANAP3/AAAAAAAAAAANAP7/AAAAAAAAAAANAP//AAAAAAAAAAANAAAAAAAAAAAAAAAMAP3/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_3pk1x")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ck7dqopbqjed"
-path="res://.godot/imported/spider.png-96ad53aa9f5886aa5f95b126fb3f9337.ctex"
+uid="uid://coyrd0xwqd8bn"
+path="res://.godot/imported/HeartFull.png-51019d876bf75cbfa5df982fadb090e4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://spider.png"
-dest_files=["res://.godot/imported/spider.png-96ad53aa9f5886aa5f95b126fb3f9337.ctex"]
+source_file="res://ui/hud/sprites/HeartFull.png"
+dest_files=["res://.godot/imported/HeartFull.png-51019d876bf75cbfa5df982fadb090e4.ctex"]
 
 [params]
 
