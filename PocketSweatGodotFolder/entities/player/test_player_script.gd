@@ -15,6 +15,9 @@ var numHearts=0
 #STRINGS
 var sprite_dir : String
 
+#VARIABLES
+var knockback_velocity: Vector2 = Vector2.ZERO
+
 
 
 func _ready() -> void:
@@ -45,7 +48,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.y = move_toward(velocity.y, 0, SPEED)
-	
+		
+		
+	velocity += knockback_velocity
+	knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, 1000 * delta)
 
 	move_and_slide()
 	update_sprite()
@@ -62,15 +68,23 @@ func _attack():
 	
 
 	
-	
+# PLAYER DOES NOT DIE RIGHT NOW. JUST STOPS TAKING DAMAGE.
+# FIX WHEN WE HAVE A DEATH METHOD/ANIMATION
 func _takeDamage(amount: int):
-	GlobalPlayerScript.setCurrHP(GlobalPlayerScript.curr_hp-amount)
-	numHearts=GlobalPlayerScript.curr_hp/20
+   	if GlobalPlayerScript.curr_hp > 0:
 
-	#updates health
-	hud.updateHearts(numHearts)
+      	GlobalPlayerScript.setCurrHP(GlobalPlayerScript.curr_hp-amount)
+	    numHearts=GlobalPlayerScript.curr_hp/20
+
+	    #updates health
+	    hud.updateHearts(numHearts)
+	
 	
 
+
+func apply_knockback(enemy_position: Vector2):
+	var direction = (global_position - enemy_position).normalized()
+	knockback_velocity = direction * 400
 	
 func update_sprite() -> void:
 	if (Input.is_action_pressed("ui_up")):
