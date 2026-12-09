@@ -65,12 +65,15 @@ sources/0 = SubResource("TileSetAtlasSource_ka6p4")
 
 [node name="Knight" parent="." unique_id=2018377710 instance=ExtResource("1_g3k3c")]
 position = Vector2(40, 30)
+DASH_SPEED = 3.5
+DASH_LENGTH = 0.1
+DASH_COOLDOWN = 0.255
 
 [node name="world_controller" type="Node" parent="." unique_id=477020907]
 script = SubResource("GDScript_h4ebn")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=126664389]
-enabled = false
+position = Vector2(481, 267)
 zoom = Vector2(2, 2)
 
 [node name="Walls" type="TileMap" parent="." unique_id=2106683243]
