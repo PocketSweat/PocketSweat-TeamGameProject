@@ -78,6 +78,15 @@ enabled = false
 zoom = Vector2(2, 2)
 
 [node name="Enemy" parent="." unique_id=1137070160 instance=ExtResource("3_ioymn")]
+position = Vector2(570, 204)
+
+[node name="stamina_bar" type="ProgressBar" parent="." unique_id=1839848478]
+texture_filter = 1
+offset_left = 210.0
+offset_top = 162.0
+offset_right = 364.0
+offset_bottom = 189.0
+value = 100.0
 position = Vector2(352, 75)
 
 [node name="Layer1" type="TileMapLayer" parent="." unique_id=1279101375]
