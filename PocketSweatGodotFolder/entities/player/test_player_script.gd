@@ -12,21 +12,24 @@ extends CharacterBody2D
 @export var MAX_HP:int = 100
 @export var MAX_STAMINA:float = 100
 
-# DASH
+# LOCAL VARIABLES
+
+# dash
 var speed_multiplier: float
 var dash_lock: bool
 
-# STAMINA
+# stamina
 var is_ready:bool = true;
 
-# NODES
-
+# nodes
 @onready var test_anim_sprite: AnimatedSprite2D = $test_anim_sprite
 @onready var attack_shape: CollisionShape2D = $AttackArea/CollisionShape2D
 @onready var stamina_inc_wait = $stamina_inc_wait
 
-# STRINGS
+# strings
 var sprite_dir : String
+
+
 
 # FUNCTIONS
 
@@ -37,7 +40,7 @@ func _ready() -> void:
 	
 	# initilize sprite
 	sprite_dir = "idle_R"
-	update_sprite()
+	_update_sprite()
 	
 	# temp, initilise player stats
 	GlobalPlayerScript.setMaxHP(MAX_HP)
@@ -51,32 +54,33 @@ func _physics_process(delta: float) -> void:
 	var directionX := Input.get_axis("move_left", "move_right")
 	var directionY := Input.get_axis("move_up", "move_down")
 	
+	# stamina will only begin regenerating after a given wait time
+	# wait time is determined by stamina_inc_wait
 	if MAX_STAMINA < 100 and is_ready:
 		MAX_STAMINA += 0.25
 	
 	print("stamina ", MAX_STAMINA)
 	
+	# only dash if enough stamina
 	if Input.is_action_just_pressed("dash") and !dash_lock and MAX_STAMINA >= 25:
-		dash()
+		_dash()
 		MAX_STAMINA -= 25;
 		is_ready = false;
 		stamina_inc_wait.start()
 	
-	
 	if directionX or directionY:
 		velocity.x = (directionX * SPEED) * speed_multiplier
 		velocity.y = (directionY * SPEED) * speed_multiplier
-			
+		
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.y = move_toward(velocity.y, 0, SPEED)
 	
-
 	move_and_slide()
-	update_sprite()
-		
-		
-		
+	_update_sprite()
+
+
+
 #attack function
 func _attack():
 	print("goeshere")
@@ -84,15 +88,15 @@ func _attack():
 	attack_shape.disabled=false
 	await get_tree().create_timer(0.16).timeout
 	attack_shape.disabled=true
-	
-	
-	
+
+
+
 func _takeDamage(amount: int):
 	GlobalPlayerScript.setCurrHP(GlobalPlayerScript.curr_hp-amount)
 
 
 
-func update_sprite() -> void:
+func _update_sprite() -> void:
 	if (Input.is_action_pressed("move_up")):
 		sprite_dir = "walk_U"
 	elif (Input.is_action_pressed("move_down")):
@@ -118,7 +122,9 @@ func update_sprite() -> void:
 		"idle_U": test_anim_sprite.play("idle_U")
 		"idle_D": test_anim_sprite.play("idle_D")
 
-func dash() -> void:
+
+
+func _dash() -> void:
 	dash_lock = true
 	speed_multiplier = DASH_SPEED
 	await get_tree().create_timer(DASH_LENGTH).timeout
