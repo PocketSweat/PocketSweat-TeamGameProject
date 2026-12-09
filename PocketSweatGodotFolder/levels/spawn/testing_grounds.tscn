@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://crvr62flao6id" path="res://entities/player/knight.tscn" id="1_g3k3c"]
 [ext_resource type="PackedScene" uid="uid://dtoxchnwdy1fa" path="res://entities/enemies/enemy.tscn" id="3_ioymn"]
 [ext_resource type="PackedScene" uid="uid://due6dk8obloub" path="res://ui/hud/hud.tscn" id="3_ka6p4"]
+[ext_resource type="Script" uid="uid://b8myksoxt18ew" path="res://ui/hud/hud.gd" id="4_ioymn"]
 
 [sub_resource type="GDScript" id="GDScript_h4ebn"]
 resource_name = "wc_script"
@@ -55,3 +56,4 @@ offset_bottom = 162.0
 custom_minimum_size = Vector2(200, 50)
 custom_maximum_size = Vector2(202, 52)
 layout_mode = 2
+script = ExtResource("4_ioymn")

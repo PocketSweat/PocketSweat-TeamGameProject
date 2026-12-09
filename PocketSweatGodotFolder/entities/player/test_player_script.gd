@@ -3,13 +3,14 @@ extends CharacterBody2D
 #NODES
 @onready var test_anim_sprite: AnimatedSprite2D = $test_anim_sprite
 @onready var attack_shape: CollisionShape2D = $AttackArea/CollisionShape2D
-@onready var healthLabel: Label = $"../CanvasLayer/Control/VBoxContainer/hud/heartAmount"
+@onready var hud=$"../CanvasLayer/Control/VBoxContainer/hud"
 
 
 
 #CONSTS
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
+var numHearts=0
 
 #STRINGS
 var sprite_dir : String
@@ -20,6 +21,8 @@ func _ready() -> void:
 	sprite_dir = "idle_R"
 	GlobalPlayerScript.setMaxHP(100)
 	GlobalPlayerScript.setCurrHP(100)
+	
+	numHearts=GlobalPlayerScript.curr_hp/20
 	update_sprite()
 
 
@@ -62,8 +65,10 @@ func _attack():
 	
 func _takeDamage(amount: int):
 	GlobalPlayerScript.setCurrHP(GlobalPlayerScript.curr_hp-amount)
+	numHearts=GlobalPlayerScript.curr_hp/20
+
 	#updates health
-	healthLabel.text=": "+str(GlobalPlayerScript.curr_hp)
+	hud.updateHearts(numHearts)
 	
 
 	
