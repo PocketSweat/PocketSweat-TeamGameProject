@@ -15,6 +15,5 @@ script = ExtResource("1_5lf1o")
 position = Vector2(-2, -1)
 shape = SubResource("RectangleShape2D_rhcpw")
 
-[node name="Spider" type="Sprite2D" parent="Hitbox" unique_id=1369323556]
-position = Vector2(0.79211426, 1.8181763)
+[node name="Sprite2D" type="Sprite2D" parent="Hitbox" unique_id=124350482]
 texture = ExtResource("1_wqcwe")

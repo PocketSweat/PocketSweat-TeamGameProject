@@ -7,7 +7,7 @@ func _ready() -> void:
 #allows the enemy to damage the player 
 func _on_body_entered(body: Node2D):
 	if body.has_method("_takeDamage"):
-		body._takeDamage(10)
+		body._takeDamage(20)
 	if body.has_method("apply_knockback"):
 		body.apply_knockback(global_position)
 		

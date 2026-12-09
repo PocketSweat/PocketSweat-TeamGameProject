@@ -25,6 +25,15 @@ var is_ready:bool = true;
 # nodes
 @onready var test_anim_sprite: AnimatedSprite2D = $test_anim_sprite
 @onready var attack_shape: CollisionShape2D = $AttackArea/CollisionShape2D
+@onready var hud=$"../CanvasLayer/Control/VBoxContainer/hud"
+
+
+
+#CONSTS
+#Zconst SPEED = 300.0
+var numHearts=0
+
+#STRINGS
 @onready var stamina_inc_wait = $stamina_inc_wait
 @onready var stamina_bar = $"../stamina_bar"
 
@@ -45,12 +54,14 @@ func _ready() -> void:
 	
 	# initilize sprite
 	sprite_dir = "idle_R"
+	
+	
 	_update_sprite()
 	
 	# temp, initilise player stats
 	GlobalPlayerScript.setMaxHP(MAX_HP)
 	GlobalPlayerScript.setCurrHP(MAX_HP)
-	
+	numHearts=GlobalPlayerScript.curr_hp/20
 	stamina_bar.value = MAX_STAMINA
 
 
@@ -61,6 +72,12 @@ func _physics_process(delta: float) -> void:
 	var directionX := Input.get_axis("move_left", "move_right")
 	var directionY := Input.get_axis("move_up", "move_down")
 	
+		
+	if Input.is_key_pressed(KEY_Z):
+		_attack()
+	
+		
+
 	# repeatedly update stamina bar
 	stamina_bar.value = stamina
 	
@@ -108,7 +125,14 @@ func _attack():
 # FIX WHEN WE HAVE A DEATH METHOD/ANIMATION
 func _takeDamage(amount: int):
 	if GlobalPlayerScript.curr_hp > 0:
+
 		GlobalPlayerScript.setCurrHP(GlobalPlayerScript.curr_hp-amount)
+		numHearts=GlobalPlayerScript.curr_hp/20
+
+		#updates health
+		hud.updateHearts(numHearts)
+	
+	
 
 
 func apply_knockback(enemy_position: Vector2):
