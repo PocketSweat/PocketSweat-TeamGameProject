@@ -10,21 +10,25 @@ extends CharacterBody2D
 
 # stats
 @export var MAX_HP:int = 100
-@export var MAX_STAMINA:int = 100
+@export var MAX_STAMINA:float = 100
 
 # DASH
 var speed_multiplier: float
 var dash_lock: bool
 
+# STAMINA
+var is_ready:bool = true;
+
 # NODES
 
 @onready var test_anim_sprite: AnimatedSprite2D = $test_anim_sprite
 @onready var attack_shape: CollisionShape2D = $AttackArea/CollisionShape2D
+@onready var stamina_inc_wait = $stamina_inc_wait
 
 # STRINGS
 var sprite_dir : String
 
-
+# FUNCTIONS
 
 func _ready() -> void:
 	# Dash setup
@@ -47,14 +51,16 @@ func _physics_process(delta: float) -> void:
 	var directionX := Input.get_axis("move_left", "move_right")
 	var directionY := Input.get_axis("move_up", "move_down")
 	
-	if MAX_STAMINA < 100:
-		MAX_STAMINA += 1
-		
-	print(MAX_STAMINA)
+	if MAX_STAMINA < 100 and is_ready:
+		MAX_STAMINA += 0.25
+	
+	print("stamina ", MAX_STAMINA)
 	
 	if Input.is_action_just_pressed("dash") and !dash_lock and MAX_STAMINA >= 25:
 		dash()
 		MAX_STAMINA -= 25;
+		is_ready = false;
+		stamina_inc_wait.start()
 	
 	
 	if directionX or directionY:
@@ -70,6 +76,7 @@ func _physics_process(delta: float) -> void:
 	update_sprite()
 		
 		
+		
 #attack function
 func _attack():
 	print("goeshere")
@@ -79,13 +86,12 @@ func _attack():
 	attack_shape.disabled=true
 	
 	
-
-	
 	
 func _takeDamage(amount: int):
 	GlobalPlayerScript.setCurrHP(GlobalPlayerScript.curr_hp-amount)
 
-	
+
+
 func update_sprite() -> void:
 	if (Input.is_action_pressed("move_up")):
 		sprite_dir = "walk_U"
@@ -119,4 +125,8 @@ func dash() -> void:
 	speed_multiplier = 1.0
 	await get_tree().create_timer(DASH_COOLDOWN).timeout
 	dash_lock = false
-	
+
+
+
+func _on_stamina_inc_wait_timeout() -> void:
+	is_ready = true

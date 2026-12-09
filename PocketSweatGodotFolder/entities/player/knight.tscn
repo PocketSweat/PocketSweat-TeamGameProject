@@ -232,3 +232,9 @@ position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_onin6")
 disabled = true
 script = ExtResource("4_ngcf7")
+
+[node name="stamina_inc_wait" type="Timer" parent="." unique_id=1362546583]
+wait_time = 1.5
+one_shot = true
+
+[connection signal="timeout" from="stamina_inc_wait" to="." method="_on_stamina_inc_wait_timeout"]
