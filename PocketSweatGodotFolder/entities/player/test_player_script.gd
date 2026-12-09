@@ -35,7 +35,7 @@ var numHearts=0
 
 #STRINGS
 @onready var stamina_inc_wait = $stamina_inc_wait
-@onready var stamina_bar = $"../stamina_bar"
+@onready var stamina_bar = $"../CanvasLayer/Control/VBoxContainer/MarginContainer/stamina_bar"
 
 # strings
 var sprite_dir : String
