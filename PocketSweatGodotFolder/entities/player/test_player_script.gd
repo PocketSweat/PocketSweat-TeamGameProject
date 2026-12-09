@@ -25,7 +25,7 @@ var dash_lock: bool
 
 
 #CONSTS
-const SPEED = 300.0
+#Zconst SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 var numHearts=0
 
@@ -64,7 +64,12 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("dash") and !dash_lock:
 		dash()
+		
+	if Input.is_key_pressed(KEY_Z):
+		_attack()
 	
+		
+
 	
 	if directionX or directionY:
 		velocity.x = (directionX * SPEED) * speed_multiplier
